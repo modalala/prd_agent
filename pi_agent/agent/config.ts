@@ -85,10 +85,27 @@ export const outputFormatSkill: Skill = {
 };
 
 /**
+ * 功能说明书 Skill
+ *
+ * 为实施人员生成功能说明书，输出纯业务层面的功能说明
+ */
+export const functionSpecSkill: Skill = {
+  name: "function-spec",
+  description: `生成功能说明书，面向实施人员，输出纯业务层面的功能说明。
+用途：当用户需要输出对接文档、功能说明书、业务说明、实施文档时使用。
+关键词：说明书、功能、对接、业务点、实施、文档。
+注意：此 skill 不用于问题诊断，当用户问"为什么报错"、"诊断问题"时请使用 program-analysis。`,
+  filePath: "./skills/function-spec/SKILL.md",
+  baseDir: "./skills/function-spec",
+  sourceInfo: createSourceInfo("project", "project"),
+  disableModelInvocation: false,
+};
+
+/**
  * 获取默认 Skills
  */
 export function getDefaultSkills(): Skill[] {
-  return [programAnalysisSkill, sqlQuerySkill, outputFormatSkill];
+  return [programAnalysisSkill, sqlQuerySkill, outputFormatSkill, functionSpecSkill];
 }
 
 /**

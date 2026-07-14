@@ -56,3 +56,7 @@ pytest_cache/
 test_output/
 *_test.py
 test_*.py
+Dockerfile
+.gitignore
+.dockerignore
+docker-compose.yml
