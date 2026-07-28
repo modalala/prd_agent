@@ -42,3 +42,66 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
+
+/* animal-island-ui <Time> sets align-self: flex-start, which pushes it out of
+   a centered flex column. Force center so it sits in the page middle. */
+.ai-time {
+  align-self: center !important;
+}
+
+/* ============================================
+   Tape-sticker header (date / weather cards)
+   Reads CSS vars: --tape-width, --tape-rotate,
+   --tape-offset, --tape-text-color, --tape-shadow.
+   ============================================ */
+.tape-title-anchor {
+  position: absolute;
+  top: calc(var(--tape-offset, 30px) * -1);
+  left: 50%;
+  width: var(--tape-width, clamp(10rem, 85%, 13.75rem));
+  transform: translateX(-50%) rotate(var(--tape-rotate, -2deg));
+  z-index: 2;
+  filter: drop-shadow(0 4px 6px var(--tape-shadow, rgba(55, 135, 82, 0.18)));
+}
+
+.tape-title {
+  position: relative;
+  width: 100%;
+}
+
+.tape-title__surface {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tape-title__shape {
+  /* fill + stroke set inline in JSX */
+}
+
+.tape-title__crease--soft {
+  fill: none;
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+
+.tape-title__scratches path {
+  fill: none;
+  stroke: #7fbd91;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+
+.tape-title__text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tape-text-color, #14693f);
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+}
+

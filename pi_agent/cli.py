@@ -27,6 +27,11 @@ def load_env_file():
 
 # 加载环境变量并设置 PYTHONPATH（如果配置了）
 load_env_file()
+
+# 配置 SAP NW RFC SDK 环境（必须在任何 sap/pyrfc import 之前完成）
+from commands.core.sap_sdk import configure_sap_sdk_env
+configure_sap_sdk_env()
+
 pythonpath = os.environ.get('PYTHONPATH')
 if pythonpath:
     sys.path.insert(0, pythonpath)

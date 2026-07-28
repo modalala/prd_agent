@@ -1,7 +1,23 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(Stop-Process *)"
+      "PowerShell(Stop-Process *)",
+      "Bash(python -c \"import sys; [print\\(p\\) for p in sys.path]\")",
+      "Bash(pip show *)",
+      "Bash(python -c \"import sap.rfc; print\\('rfc_is_available:', sap.rfc.rfc_is_available\\(\\)\\)\")",
+      "Bash(python cli.py rfcquery KNA1 --fields NAME1 --where \"KUNNR = '0000900287'\" --limit 5)",
+      "Bash(python -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(python -c \"import ctypes; ctypes.WinDLL\\(r'E:\\\\code\\\\prd_agent\\\\nwrfcsdk\\\\nwrfcsdk\\\\lib\\\\sapnwrfc.dll'\\); print\\('sapnwrfc.dll loaded OK'\\)\")",
+      "Bash(python *)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:ashleycry.github.io)",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebSearch",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(npx tsc *)",
+      "Bash(npx vite *)",
+      "Bash(npm view *)"
     ]
   }
 }

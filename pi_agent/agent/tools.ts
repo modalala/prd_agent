@@ -173,6 +173,7 @@ export const querySqlTool = defineTool({
 - 只执行 SELECT 查询（RFC_READ_TABLE 只支持读取）
 - 必须带 WHERE 条件（避免全表扫描影响性能）
 - 结果限制 1000 行以内
+- **优先列出所需字段（逗号分隔），不要用 '*'**：RFC_READ_TABLE 单行 WA 缓冲区仅 512 字节。fields='*' 时底层会自动取表前 10 个字段，可能不含你关心的字段。明确列出字段最稳。
 
 示例：
 - 验证订单数据是否存在
